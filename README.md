@@ -14,6 +14,27 @@ python3 -m unittest discover -s tests -v
 
 No dependencies; Python 3.10+.
 
+## See it run
+
+```
+python3 demo.py
+```
+
+Real output (abridged; full run prints 8 cases):
+
+```
+== Friday the 13th (BYDAY intersect BYMONTHDAY)
+   DTSTART=2026-01-01T00:00:00  RRULE=FREQ=MONTHLY;COUNT=3;BYDAY=FR;BYMONTHDAY=13
+   -> 3 occurrence(s):
+      2026-02-13T00:00:00
+      2026-03-13T00:00:00
+      2026-11-13T00:00:00
+
+== Hostile: unbounded rule must fail loudly
+   DTSTART=2026-01-01T00:00:00  RRULE=FREQ=DAILY
+   -> RRULEError: expansion exceeds cap 10000 (unbounded rule? add COUNT/UNTIL)
+```
+
 ## Use
 
 ```python
